@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import ru.nsu.subscriptionsmanager.data.SubscriptionsState
 import ru.nsu.subscriptionsmanager.ui.components.BottomBar
 import ru.nsu.subscriptionsmanager.ui.screens.HomeScreen
+import ru.nsu.subscriptionsmanager.ui.screens.SubscriptionDetailsScreen
 import ru.nsu.subscriptionsmanager.ui.theme.SubscriptionsmanagerTheme
 
 class MainActivity : ComponentActivity() {
@@ -54,6 +55,15 @@ fun SubscriptionsmanagerApp() {
                     subscriptions = state.subscriptions,
                     onOpenDetails = { id -> screen = Screen.Details(id) },
                     onAdd = { screen = Screen.Add },
+                    modifier = Modifier.padding(innerPadding)
+                )
+
+            is Screen.Details ->
+                SubscriptionDetailsScreen(
+                    subscription = state.subscriptions
+                        .first { it.id == current.id },
+                    onDelete = { state.removeById(current.id) },
+                    onBack = { screen = Screen.Home },
                     modifier = Modifier.padding(innerPadding)
                 )
 
