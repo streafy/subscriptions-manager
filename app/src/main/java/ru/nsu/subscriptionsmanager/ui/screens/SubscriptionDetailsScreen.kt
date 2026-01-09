@@ -75,6 +75,11 @@ fun SubscriptionDetailsScreen(
                     color = TextPrimary,
                     style = MaterialTheme.typography.headlineMedium
                 )
+                Text(
+                    subscription.category,
+                    color = TextSecondary,
+                    style = MaterialTheme.typography.labelMedium
+                )
                 Spacer(Modifier.height(16.dp))
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
