@@ -61,6 +61,6 @@ class SubscriptionsState {
         _subscriptions.removeAll { it.id == id }
     }
 
-    fun getById(id: Int): Subscription? =
-        _subscriptions.find { it.id == id }
+    fun getById(id: Int): Subscription =
+        _subscriptions.first { it.id == id }
 }
