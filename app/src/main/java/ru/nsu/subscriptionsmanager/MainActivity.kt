@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import ru.nsu.subscriptionsmanager.data.SubscriptionsState
 import ru.nsu.subscriptionsmanager.ui.components.BottomBar
 import ru.nsu.subscriptionsmanager.ui.screens.AddSubscriptionScreen
+import ru.nsu.subscriptionsmanager.ui.screens.AnalyticsScreen
 import ru.nsu.subscriptionsmanager.ui.screens.HomeScreen
 import ru.nsu.subscriptionsmanager.ui.screens.SubscriptionDetailsScreen
 import ru.nsu.subscriptionsmanager.ui.theme.SubscriptionsmanagerTheme
@@ -58,6 +59,7 @@ fun SubscriptionsmanagerApp() {
                     onAdd = { screen = Screen.Add },
                     modifier = Modifier.padding(innerPadding)
                 )
+
             is Screen.Details ->
                 SubscriptionDetailsScreen(
                     subscription = state.subscriptions
@@ -66,6 +68,7 @@ fun SubscriptionsmanagerApp() {
                     onBack = { screen = Screen.Home },
                     modifier = Modifier.padding(innerPadding)
                 )
+
             Screen.Add ->
                 AddSubscriptionScreen(
                     onAdd = { subscription ->
@@ -75,7 +78,11 @@ fun SubscriptionsmanagerApp() {
                     modifier = Modifier.padding(innerPadding)
                 )
 
-            else -> {Text("Work in Progress")}
+            Screen.Analytics ->
+                AnalyticsScreen(
+                    state.subscriptions,
+                    modifier = Modifier.padding(innerPadding)
+                )
         }
     }
 }

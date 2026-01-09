@@ -10,8 +10,9 @@ class SubscriptionsState {
             id = 1,
             name = "ChatGPT",
             price = 1999,
-            nextDate = "20 января",
-            period = "в месяц",
+            nextDate = "20.01.2026",
+            period = "Ежемесячно",
+            category = "Нейросети",
             history = listOf(
                 SubscriptionHistoryItem(
                     date = "20 декабря 2025",
@@ -31,8 +32,9 @@ class SubscriptionsState {
             id = 2,
             name = "Яндекс Плюс",
             price = 499,
-            nextDate = "10 января",
-            period = "в месяц",
+            nextDate = "10.01.2027",
+            period = "Ежемесячно",
+            category = "Стриминги",
             history = listOf(
                 SubscriptionHistoryItem(
                     date = "10 декабря 2025",

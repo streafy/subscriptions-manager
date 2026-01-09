@@ -119,6 +119,7 @@ fun AddSubscriptionScreen(
                                 price = price.toIntOrNull() ?: 0,
                                 nextDate = nextDate,
                                 period = period,
+                                category = category,
                                 history = listOf()
                             )
                         )

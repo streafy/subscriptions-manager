@@ -6,6 +6,7 @@ data class Subscription(
     val price: Int,
     val nextDate: String,
     val period: String,
+    val category: String,
     val history: List<SubscriptionHistoryItem>
 )
 
