@@ -4,25 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBox
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import ru.nsu.subscriptionsmanager.data.SubscriptionsState
+import ru.nsu.subscriptionsmanager.ui.components.BottomBar
+import ru.nsu.subscriptionsmanager.ui.screens.HomeScreen
 import ru.nsu.subscriptionsmanager.ui.theme.SubscriptionsmanagerTheme
 
 class MainActivity : ComponentActivity() {
@@ -40,55 +35,36 @@ class MainActivity : ComponentActivity() {
 @PreviewScreenSizes
 @Composable
 fun SubscriptionsmanagerApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
+    val state = remember { SubscriptionsState() }
+    var screen by remember { mutableStateOf<Screen>(Screen.Home) }
 
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            it.icon,
-                            contentDescription = it.label
-                        )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
+    Scaffold(
+        bottomBar = {
+            if (screen is Screen.Home || screen is Screen.Analytics) {
+                BottomBar(
+                    current = screen,
+                    onSelect = { screen = it }
                 )
             }
         }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+    ) { innerPadding ->
+        when (val current = screen) {
+            Screen.Home ->
+                HomeScreen(
+                    subscriptions = state.subscriptions,
+                    onOpenDetails = { id -> screen = Screen.Details(id) },
+                    onAdd = { screen = Screen.Add },
+                    modifier = Modifier.padding(innerPadding)
+                )
+
+            else -> {Text("Work in Progress")}
         }
     }
 }
 
-enum class AppDestinations(
-    val label: String,
-    val icon: ImageVector,
-) {
-    HOME("Home", Icons.Default.Home),
-    FAVORITES("Favorites", Icons.Default.Favorite),
-    PROFILE("Profile", Icons.Default.AccountBox),
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SubscriptionsmanagerTheme {
-        Greeting("Android")
-    }
+sealed interface Screen {
+    data object Home : Screen
+    data class Details(val id: Int) : Screen
+    data object Add : Screen
+    data object Analytics : Screen
 }
